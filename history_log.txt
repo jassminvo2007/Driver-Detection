@@ -1,0 +1,24 @@
+07:48:28 - Drowsiness detected
+07:48:29 - Back to normal
+07:48:36 - Yawn detected
+07:48:36 - Drowsiness detected
+07:48:38 - Back to normal
+07:48:46 - Drowsiness detected
+07:48:46 - Back to normal
+07:48:48 - Drowsiness detected
+07:48:49 - Back to normal
+07:51:09 - Drowsiness detected
+07:51:09 - Back to normal
+07:51:14 - Drowsiness detected
+07:51:15 - Back to normal
+07:53:40 - Yawn detected
+07:53:40 - Drowsiness detected
+07:54:09 - Yawn detected
+07:54:09 - Drowsiness detected
+07:54:11 - Drowsiness detected
+07:54:12 - Drowsiness detected
+07:57:57 - Drowsiness detected
+07:58:01 - Drowsiness detected
+07:58:14 - Yawn detected
+07:58:14 - Drowsiness detected
+07:58:17 - Drowsiness detected
