@@ -6,11 +6,13 @@ from imutils import face_utils
 import argparse
 import dlib
 import cv2
-from hammiu import calculate_EAR, sound_alarm, draw_contours
-from hammiu import config
-from threading import Thread
 import numpy as np
 import datetime
+from threading import Thread
+
+from hammiu import calculate_EAR, sound_alarm, draw_contours
+from hammiu import config
+from remove_contours import remove_colored_contours  # <- filter xóa viền
 
 # ================== HÀM TÍNH MAR ==================
 def mouth_aspect_ratio(mouth):
@@ -95,8 +97,9 @@ while True:
         cv2.putText(frame, f"EAR: {EAR:.2f}", (300, 30),
                     cv2.FONT_HERSHEY_SIMPLEX, 1, (0,255,0), 1)
 
-        draw_contours(frame, left_eye)
-        draw_contours(frame, right_eye)
+        # VẼ VIỀN MẮT (code gốc)
+        #draw_contours(frame, left_eye)
+        #draw_contours(frame, right_eye)
 
         # ===== MAR =====
         mouth = shape[mouth_start:mouth_end]
@@ -105,13 +108,14 @@ while True:
         cv2.putText(frame, f"MAR: {MAR:.2f}", (300, 60),
                     cv2.FONT_HERSHEY_SIMPLEX, 1, (0,255,255), 1)
 
-        mouth_hull = cv2.convexHull(mouth)
-        cv2.drawContours(frame, [mouth_hull], -1, (0,255,255), 1)
+        # VẼ VIỀN MIỆNG (code gốc)
+        #mouth_hull = cv2.convexHull(mouth)
+        #cv2.drawContours(frame, [mouth_hull], -1, (0,255,255), 1)
 
         # ===== LOGIC MẮT NHẮM =====
         if EAR > config.EAR_THRESHOLD:
             total = 0
-            cv2.putText(frame, "Eyes open", (10, 30),
+            cv2.putText(frame, "Eyes open", (2, 30),
                         cv2.FONT_HERSHEY_SIMPLEX, 1, (0,255,0), 1)
         else:
             total += 1
@@ -161,8 +165,6 @@ while True:
             history.append(msg)
             write_log(msg)
 
-        # Không lưu "Back to normal"
-
         # Giữ lịch sử không quá dài
         if len(history) > 50:
             history = history[-50:]
@@ -181,6 +183,9 @@ while True:
         cv2.putText(frame, msg, (10, y),
                     cv2.FONT_HERSHEY_SIMPLEX, 0.5,
                     (255,255,255), 1)
+
+    # 🔥 XÓA VIỀN MẮT + MIỆNG SAU KHI VẼ
+    frame = remove_colored_contours(frame)
 
     cv2.imshow("Output", frame)
 
